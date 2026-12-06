@@ -55,10 +55,8 @@ We were built to do one thing that solves three separate - yet similar - problem
 
 ## Start a conversation
 
-@note one form and one booking — the founder 2026-09-23: "two options — fill in a form or book a 30 minute discovery session". The card lines are proposed. Booking embeds when he shares the link (content/booking.json); until then the card says so.
+@note one form — the founder 2026-12-06 removed the booking option (docs/decisions.md); before that, 2026-09-23: "two options — fill in a form or book a 30 minute discovery session". The card line is proposed.
 
 @rows
 **Fill in a form.** A few questions; they change with your answers.
-
-**Book a 30-minute discovery session.** Free. Pick a time that suits you.
 @end
