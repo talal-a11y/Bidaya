@@ -8,11 +8,8 @@ import { getGlobal, getPageByRoute, inlineToText } from "@/lib/content";
 import focus from "../../../content/focus.json";
 import forms from "../../../content/forms.json";
 import summaries from "../../../content/summaries.json";
-import booking from "../../../content/booking.json";
-import nav from "../../../content/nav.json";
 import styles from "./b.module.css";
 import ConsultB from "./ConsultB";
-import BookingFrame from "./BookingFrame";
 import FocusB from "./FocusB";
 import { landingOnly } from "@/lib/landing";
 import MotionB from "./MotionB";
@@ -98,15 +95,15 @@ export default function HomeB({ page }: { page: Page }) {
       {/* 4 — We focus on: the title typed on reach; seven squares in the founder's colour order, the stage beneath speaks (FocusB) */}
       <FocusB title={focus.title} linked={!landingOnly} />
 
-      {/* 6 — Start a conversation: one form, or a booking */}
+      {/* 6 — Start a conversation: one form */}
       <section id="enquire" className={`${styles.row} ${styles.lineRow}`}>
         <div className={`${styles.panel} ${styles.stone}`}>
           <Typed text={inlineToText(startT.text)} speed={55} className={styles.title} as="h2" onView />
         </div>
       </section>
-      <section id="start" className={`${styles.row} ${styles.doors} ${styles.doorsTwo}`}>
+      <section id="start" className={`${styles.row} ${styles.doors} ${styles.doorsOne}`}>
         {doors.items.map((it, i) => (
-          <Door key={i} id={i === 0 ? "form-reach" : "booking"} className={`${styles.door} ${i === 0 ? styles.doorBusiness : styles.doorPartners}`}>
+          <Door key={i} id="form-reach" className={`${styles.door} ${styles.doorBusiness}`}>
             <div className={styles.doorBody}>
               <strong><InlineNodes nodes={it.lead} /></strong>
               <p className={styles.body}><InlineNodes nodes={it.rest} /></p>
@@ -117,13 +114,6 @@ export default function HomeB({ page }: { page: Page }) {
       </section>
       <Panel id="form-reach" label={forms.reach.title}>
         <FormStrip id="form-reach" forms={forms.forms as unknown as Record<string, FormDef>} routing={forms.routing as unknown as Routing} title={forms.reach.title} labels={forms.labels as Labels} consent={forms.consent} consentNote={forms.consentNote} privacy={forms.privacy} mail={forms.mail} closeLabel={close} />
-      </Panel>
-      <Panel id="booking" label={booking.label} closeLabel={close}>
-        {booking.url ? (
-          <BookingFrame id="booking" src={booking.url} title={booking.label} className={styles.bookingFrame} />
-        ) : (
-          <div className={`${styles.panel} ${styles.paper}`}><p className={styles.lead}>{g.fields.bookingSoon}</p><p className={styles.body}><a href={`mailto:${nav.contactEmail}`}>{nav.contactEmail}</a></p></div>
-        )}
       </Panel>
     </div>
     </Chapters>
