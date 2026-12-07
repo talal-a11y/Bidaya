@@ -1,0 +1,6 @@
+/* The workshop poster's faces, self-hosted (OFL), used on /survey only. Founder ruling 2026-12-07. */
+@font-face { font-family: "Rubik"; src: url("/fonts/rubik-var-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bebas Neue"; src: url("/fonts/bebas-neue-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alexandria"; src: url("/fonts/alexandria-600-arabic.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }

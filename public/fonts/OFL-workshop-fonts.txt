@@ -1,0 +1,6 @@
+Workshop survey fonts (used on /survey only), each under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- Rubik (rubik-var-latin.woff2): Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+- Space Mono (space-mono-400-latin.woff2, space-mono-700-latin.woff2): Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+- Bebas Neue (bebas-neue-400-latin.woff2): Copyright 2010 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)
+- Alexandria (alexandria-600-arabic.woff2): Copyright 2021 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)
+Files taken from the Fontsource packages, unmodified.
