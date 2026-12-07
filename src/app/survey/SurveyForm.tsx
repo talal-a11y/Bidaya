@@ -38,6 +38,7 @@ export default function SurveyForm({ copy }: { copy: Copy }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
+  const [onStage, setOnStage] = useState(false);
   const [hp, setHp] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -52,7 +53,7 @@ export default function SurveyForm({ copy }: { copy: Copy }) {
       const res = await fetch("/api/survey", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ stage, build, aiUse, blocker, wish, name, email, consent, hp, t: Math.max(Date.now() - started.current, 0) }),
+        body: JSON.stringify({ stage, build, aiUse, blocker, wish, name, email, consent, onStage, hp, t: Math.max(Date.now() - started.current, 0) }),
       });
       if (!res.ok) throw new Error(String(res.status));
       try { localStorage.setItem("bwb-name", name.trim()); localStorage.setItem("bwb-done", "1"); } catch { /* private mode: the next page still works */ }
@@ -73,6 +74,10 @@ export default function SurveyForm({ copy }: { copy: Copy }) {
         <div className={s.field}>
           <label className={s.label} htmlFor="blocker">{copy.blocker.label}</label>
           <textarea id="blocker" className={s.input} rows={2} maxLength={240} value={blocker} onChange={(e) => setBlocker(e.target.value)} placeholder={copy.blocker.hint} />
+          <label className={s.check}>
+            <input type="checkbox" checked={onStage} onChange={(e) => setOnStage(e.target.checked)} />
+            <span>{copy.blocker.stage}</span>
+          </label>
         </div>
         <div className={s.field}>
           <label className={s.label} htmlFor="wish">{copy.wish.label}</label>

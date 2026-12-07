@@ -1,14 +1,14 @@
 "use client";
-// The live screen. Reads the room every few seconds while the tab is visible; four views to put
+// The live screen. Reads the room every few seconds while the tab is visible; five views to put
 // on the big screen one at a time. Hide takes an answer off the whole screen (wall, count and bars) without deleting it.
 import { useCallback, useEffect, useState } from "react";
 import type { surveyCopy } from "@/lib/survey";
 import s from "../survey.module.css";
 
 type Copy = typeof surveyCopy;
-type Item = { id: string; text: string; hidden: boolean };
-type Data = { total: number; stage: Record<string, number>; ai_use: Record<string, number>; build: Record<string, number>; blockers: Item[]; wishes: Item[]; questions: Item[] };
-type View = "room" | "blockers" | "wishes" | "questions";
+type Item = { id: string; text: string; hidden: boolean; name?: string };
+type Data = { total: number; stage: Record<string, number>; ai_use: Record<string, number>; build: Record<string, number>; blockers: Item[]; wishes: Item[]; volunteers: Item[]; questions: Item[] };
+type View = "room" | "blockers" | "wishes" | "volunteers" | "questions";
 
 function Bars({ title, options, counts }: { title: string; options: string[]; counts: Record<string, number> }) {
   const max = Math.max(1, ...options.map((o) => counts[o] ?? 0));
@@ -38,6 +38,7 @@ function Wall({ title, items, copy, empty, onToggle }: { title: string; items: I
         <ul className={s.wall}>
           {shown.map((i) => (
             <li key={i.id} className={s.card}>
+              {i.name && <p className={s.who}>{i.name}</p>}
               <p>{i.text}</p>
               <button type="button" className={s.hide} onClick={() => onToggle(i.id, true)}>{copy.results.hide}</button>
             </li>
@@ -49,7 +50,7 @@ function Wall({ title, items, copy, empty, onToggle }: { title: string; items: I
           <summary>{copy.results.hidden} ({hidden.length})</summary>
           <ul>
             {hidden.map((i) => (
-              <li key={i.id}><span>{i.text}</span> <button type="button" className={s.hide} onClick={() => onToggle(i.id, false)}>{copy.results.show}</button></li>
+              <li key={i.id}><span>{i.name ? `${i.name}: ${i.text}` : i.text}</span> <button type="button" className={s.hide} onClick={() => onToggle(i.id, false)}>{copy.results.show}</button></li>
             ))}
           </ul>
         </details>
@@ -83,14 +84,14 @@ export default function Results({ copy, k }: { copy: Copy; k: string }) {
 
   async function toggle(id: string, hidden: boolean, kind: "answer" | "question" = "answer") {
     const flip = (list: Item[]) => list.map((i) => (i.id === id ? { ...i, hidden } : i));
-    setData((d) => d && (kind === "question" ? { ...d, questions: flip(d.questions) } : { ...d, blockers: flip(d.blockers), wishes: flip(d.wishes) }));
+    setData((d) => d && (kind === "question" ? { ...d, questions: flip(d.questions) } : { ...d, blockers: flip(d.blockers), wishes: flip(d.wishes), volunteers: flip(d.volunteers ?? []) }));
     await fetch("/api/survey/results", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, id, hidden, kind }) }).catch(() => null);
     load(); // a hidden answer also leaves the count and the bars: read them again now
   }
 
   if (locked) return <main id="main" className={s.screen}><h1 className={s.screenTitle}>{copy.results.title}</h1><p className={s.empty}>{copy.results.locked}</p></main>;
 
-  const views: View[] = ["room", "blockers", "wishes", "questions"];
+  const views: View[] = ["room", "blockers", "wishes", "volunteers", "questions"];
   const csv = `/api/survey/results?k=${encodeURIComponent(k)}&format=csv`;
   return (
     <main id="main" className={s.screen}>
@@ -108,6 +109,9 @@ export default function Results({ copy, k }: { copy: Copy; k: string }) {
       </nav>
       {view === "questions" ? (
         <Wall title={copy.results.questions} items={data?.questions ?? []} copy={copy} empty={copy.results.noQuestions} onToggle={(id, hidden) => toggle(id, hidden, "question")} />
+      ) : view === "volunteers" ? (
+        // the one view that carries names: people who ticked the on-stage box, beside their own answer
+        <Wall title={copy.results.volunteers} items={data?.volunteers ?? []} copy={copy} empty={copy.results.noVolunteers} onToggle={toggle} />
       ) : view === "room" ? (!data || data.total === 0 ? <p className={s.empty}>{copy.results.empty}</p> : (
         <div className={s.panels}>
           <Bars title={copy.results.stage} options={copy.stage.options} counts={data.stage} />
