@@ -47,8 +47,19 @@
 .linkBtn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 10px 20px; text-align: center; text-decoration: none; }
 .ghost { background: transparent; color: var(--w-text); border: 2px solid var(--w-text); }
 .note { text-align: center; font-size: 15px; margin: 10px 0 26px; }
-.note a { color: var(--w-text); font-weight: 700; }
+.note a { color: var(--w-text); font-weight: 700; display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 10px; }
 .linkBtn:focus-visible, .note a:focus-visible { outline: 3px solid var(--w-text); outline-offset: 3px; }
+/* ---- the paste-in prompts ---- */
+.promptCard { border: 2px solid var(--w-text); border-radius: 28px; padding: 22px 18px 4px; margin: 0 0 20px; }
+.promptName { font-family: "Bebas Neue", "Rubik", sans-serif; font-weight: 400; font-size: clamp(36px, 10vw, 46px); line-height: 0.95; text-transform: uppercase; text-align: center; margin: 0 0 8px; }
+.promptLine { text-align: center; margin: 0 0 18px; }
+.copyNote { min-block-size: 2.9em; margin: 10px 0 4px; font-weight: 700; text-align: center; }
+.how { margin: 0 0 22px; padding-inline-start: 1.4em; font-weight: 500; }
+.how li { margin-block-end: 6px; padding-inline-start: 4px; }
+.how li::marker { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; }
+.promptText { box-sizing: border-box; inline-size: 100%; max-block-size: 60dvh; overflow: auto; margin: 0 0 22px; padding: 14px; background: var(--w-field); border: 2px solid var(--w-text); border-radius: 16px; font-family: "Space Mono", ui-monospace, monospace; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.promptText:focus-visible { outline: 3px solid var(--w-text); outline-offset: 3px; }
+.safe { text-align: center; font-size: 15px; margin: 0 0 24px; padding-block-start: 18px; border-block-start: 2px dashed var(--w-text); }
 .partners { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: 19px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--w-arch); margin: 40px 0 0; text-align: center; }
 
 /* ---- the live screen ---- */

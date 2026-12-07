@@ -112,7 +112,8 @@ for (const file of files) {
 
     // 4. "I " and "my " — plural only, owner quotes in italics exempt
     const noItalics = t.replace(/\*[^*]+\*/g, "");
-    if (/(^|[^\w*])(I|my)\s/.test(noItalics) && !/^(title|description):/.test(t)) hit(file, n, '"I" or "my" outside an owner quote', t);
+    // the workshop's paste-in prompts are the reader speaking to their own AI, so first person is the point there (docs/decisions.md 2026-12-07)
+    if (/(^|[^\w*])(I|my)\s/.test(noItalics) && !/^(title|description):/.test(t) && !rel.startsWith("content/workshop/prompts/")) hit(file, n, '"I" or "my" outside an owner quote', t);
 
     // 8. fractional / outsourced / part-time — intent pages, FAQ, metadata only
     if (/\b(fractional|outsourced|part-time)\b/i.test(t) && !intentPages.includes(base) && inGroup !== "faq") hit(file, n, '"fractional/outsourced/part-time" outside the intent pages', t);

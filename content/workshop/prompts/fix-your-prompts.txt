@@ -1,0 +1,6 @@
+Before you act on any request from me:
+
+1. Ask me the questions you need answered to do it well: who it's for, what it's for, what a good result looks like, what to avoid. One at a time. Wait for each answer.
+2. Rewrite my request as the prompt that would work best for you, the model I'm using right now, with everything I told you in it.
+3. Show me that rewritten prompt and ask: "Shall I go ahead with this?"
+4. Start the work only after I say yes. If I change something, show me the new version first.
