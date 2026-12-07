@@ -267,3 +267,5 @@ Files: `content/survey.json`, `src/lib/survey.ts`, `src/app/survey/*`, `src/app/
 - "After that is done upload to my site it looks good." Merged to main on his word. Lighthouse mobile, measured on a local production build because the preview sits behind Vercel sign-in: /survey 99 · 100 · 100 · SEO 54; /survey/ask 98 · 100 · 100 · SEO 54. SEO is low on purpose: these pages are marked noindex.
 - All copy on the three pages is in `content/survey.json`, `[proposed]`, his to confirm.
 
+2026-12-07 (evening) — Workshop survey, two fixes on his word. "the room's answers will be on the screen but not yet* Fix that": the line after the survey now reads "Thank you. The room's answers will be up on the screen soon." `[proposed]`. "reset the results screen to zero and when I hide an answer it also needs to hide their multiple choice results": the six test answers were deleted from the table; a hidden answer now leaves the count and the bars as well as the wall (database function `workshop_survey_results`), stays in the download marked hidden, and Show brings it back. An answer with no written line has no card, so it cannot be hidden from the screen.
+

@@ -1,6 +1,6 @@
 "use client";
 // The live screen. Reads the room every few seconds while the tab is visible; four views to put
-// on the big screen one at a time. Hide takes an answer off the wall without deleting it.
+// on the big screen one at a time. Hide takes an answer off the whole screen (wall, count and bars) without deleting it.
 import { useCallback, useEffect, useState } from "react";
 import type { surveyCopy } from "@/lib/survey";
 import s from "../survey.module.css";
@@ -85,6 +85,7 @@ export default function Results({ copy, k }: { copy: Copy; k: string }) {
     const flip = (list: Item[]) => list.map((i) => (i.id === id ? { ...i, hidden } : i));
     setData((d) => d && (kind === "question" ? { ...d, questions: flip(d.questions) } : { ...d, blockers: flip(d.blockers), wishes: flip(d.wishes) }));
     await fetch("/api/survey/results", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ k, id, hidden, kind }) }).catch(() => null);
+    load(); // a hidden answer also leaves the count and the bars: read them again now
   }
 
   if (locked) return <main id="main" className={s.screen}><h1 className={s.screenTitle}>{copy.results.title}</h1><p className={s.empty}>{copy.results.locked}</p></main>;
@@ -107,16 +108,16 @@ export default function Results({ copy, k }: { copy: Copy; k: string }) {
       </nav>
       {view === "questions" ? (
         <Wall title={copy.results.questions} items={data?.questions ?? []} copy={copy} empty={copy.results.noQuestions} onToggle={(id, hidden) => toggle(id, hidden, "question")} />
-      ) : !data || data.total === 0 ? <p className={s.empty}>{copy.results.empty}</p> : view === "room" ? (
+      ) : view === "room" ? (!data || data.total === 0 ? <p className={s.empty}>{copy.results.empty}</p> : (
         <div className={s.panels}>
           <Bars title={copy.results.stage} options={copy.stage.options} counts={data.stage} />
           <Bars title={copy.results.build} options={copy.build.options} counts={data.build ?? {}} />
           <Bars title={copy.results.aiUse} options={copy.aiUse.options} counts={data.ai_use} />
         </div>
-      ) : view === "blockers" ? (
-        <Wall title={copy.results.blockers} items={data.blockers} copy={copy} onToggle={toggle} />
+      )) : view === "blockers" ? (
+        <Wall title={copy.results.blockers} items={data?.blockers ?? []} copy={copy} onToggle={toggle} />
       ) : (
-        <Wall title={copy.results.wishes} items={data.wishes} copy={copy} onToggle={toggle} />
+        <Wall title={copy.results.wishes} items={data?.wishes ?? []} copy={copy} onToggle={toggle} />
       )}
       <p className={s.foot}>
         <span className={s.footLinks}><a href={csv}>{copy.results.download}</a><a href={`${csv}&what=questions`}>{copy.results.downloadQuestions}</a></span>
