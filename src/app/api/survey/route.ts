@@ -1,4 +1,5 @@
 // A survey answer arrives as JSON and is stored through the database's submit function.
+// Name and email are required (founder ruling 2026-12-07); they are kept for the download and never reach the screen.
 // Against bots: a hidden field that must stay empty and a minimum time to fill. The per-address
 // cap is high on purpose: a whole room answers from one wifi address.
 import { NextResponse } from "next/server";
@@ -21,19 +22,23 @@ export async function POST(req: Request) {
   if (typeof body.hp === "string" && body.hp.trim()) return NextResponse.json({ ok: true }); // a bot filled the hidden field
   if (typeof body.t !== "number" || body.t < 2000) return bad("too-fast");
 
+  const name = str(body.name, 80);
+  const email = str(body.email, 160);
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("contact");
   const stage = str(body.stage, 80);
+  const build = str(body.build, 80);
   const aiUse = str(body.aiUse, 80);
   const blocker = str(body.blocker, 240);
   const wish = str(body.wish, 240);
-  if (!stage && !aiUse && !blocker && !wish) return bad("empty");
+  if (!stage && !build && !aiUse && !blocker && !wish) return bad("empty");
   const consent = body.consent === true;
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (capped(ip)) return bad("too-many", 429);
 
   const saved = await surveyRpc<string>("workshop_survey_submit", {
-    p_session: surveySession, p_stage: stage, p_ai_use: aiUse, p_blocker: blocker, p_wish: wish,
-    p_first_name: consent ? str(body.firstName, 80) : "", p_contact: consent ? str(body.contact, 160) : "", p_consent: consent,
+    p_session: surveySession, p_stage: stage, p_ai_use: aiUse, p_build: build, p_blocker: blocker, p_wish: wish,
+    p_first_name: name, p_contact: email, p_consent: consent,
   });
   if (!saved.ok) return bad(saved.status === 503 ? "not-configured" : "save-failed", saved.status === 503 ? 503 : 502);
   return NextResponse.json({ ok: true });

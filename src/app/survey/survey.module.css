@@ -43,7 +43,12 @@
 .send { display: block; inline-size: 100%; min-block-size: 58px; border: 0; border-radius: 30px; background: var(--w-text); color: var(--w-arch); font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: 19px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .send:disabled { opacity: 0.7; cursor: default; }
 .privacy { text-align: center; font-size: 14px; margin: 14px 0 0; }
-.thanks { padding-block: 10px 60px; }
+.thanks { padding-block: 10px 40px; }
+.linkBtn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 10px 20px; text-align: center; text-decoration: none; }
+.ghost { background: transparent; color: var(--w-text); border: 2px solid var(--w-text); }
+.note { text-align: center; font-size: 15px; margin: 10px 0 26px; }
+.note a { color: var(--w-text); font-weight: 700; }
+.linkBtn:focus-visible, .note a:focus-visible { outline: 3px solid var(--w-text); outline-offset: 3px; }
 .partners { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: 19px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--w-arch); margin: 40px 0 0; text-align: center; }
 
 /* ---- the live screen ---- */
@@ -76,4 +81,5 @@
 .empty { font-size: clamp(18px, 2vw, 32px); font-weight: 500; margin: 0; }
 .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: auto 0 0; padding-block-start: 12px; font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
 .foot a { color: var(--w-arch); }
+.footLinks { display: flex; gap: 8px 28px; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .barFill { transition: none; } }

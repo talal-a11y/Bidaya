@@ -14,11 +14,15 @@ export async function GET(req: Request) {
   const k = u.searchParams.get("k") ?? "";
   if (!k) return NextResponse.json({ ok: false }, { status: 401 });
   if (u.searchParams.get("format") === "csv") {
-    const rows = await surveyRpc<Row[]>("workshop_survey_export", { p_session: surveySession, p_key: k });
+    const questions = u.searchParams.get("what") === "questions";
+    const rows = await surveyRpc<Row[]>(questions ? "workshop_questions_export" : "workshop_survey_export", { p_session: surveySession, p_key: k });
     if (!rows.ok) return NextResponse.json({ ok: false }, { status: 502 });
-    const cols = ["created_at", "stage", "ai_use", "blocker", "wish", "first_name", "contact", "consent", "hidden"];
-    const csv = [cols.join(","), ...rows.data.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\n");
-    return new NextResponse(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${surveySession}.csv"`, "Cache-Control": "no-store" } });
+    // [database column, heading in the file]
+    const cols = questions
+      ? [["created_at", "time"], ["name", "name"], ["question", "question"], ["hidden", "hidden"]]
+      : [["created_at", "time"], ["first_name", "name"], ["contact", "email"], ["stage", "stage"], ["build", "building"], ["ai_use", "ai_use"], ["blocker", "holding_back"], ["wish", "leaving_with"], ["consent", "ok_to_contact"], ["hidden", "hidden"]];
+    const csv = "\uFEFF" + [cols.map((c) => c[1]).join(","), ...rows.data.map((r) => cols.map((c) => cell(r[c[0]])).join(","))].join("\n");
+    return new NextResponse(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${surveySession}${questions ? "-questions" : ""}.csv"`, "Cache-Control": "no-store" } });
   }
   const res = await surveyRpc<unknown>("workshop_survey_results", { p_session: surveySession, p_key: k });
   if (!res.ok) return NextResponse.json({ ok: false }, { status: 502 });
@@ -30,6 +34,6 @@ export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
   if (typeof body.k !== "string" || typeof body.id !== "string") return NextResponse.json({ ok: false }, { status: 400 });
-  const res = await surveyRpc<boolean>("workshop_survey_set_hidden", { p_session: surveySession, p_key: body.k, p_id: body.id, p_hidden: body.hidden !== false });
+  const res = await surveyRpc<boolean>(body.kind === "question" ? "workshop_question_set_hidden" : "workshop_survey_set_hidden", { p_session: surveySession, p_key: body.k, p_id: body.id, p_hidden: body.hidden !== false });
   return NextResponse.json({ ok: res.ok && res.data === true }, { status: res.ok ? 200 : 502 });
 }

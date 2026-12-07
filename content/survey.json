@@ -1,24 +1,57 @@
 {
-  "$comment": "The workshop survey at /survey (unlisted). Copy proposed 2026-12-07, founder to confirm on the preview (docs/decisions.md). 'session' names the workshop the answers belong to: change it for the next session and add a results key for it in the database.",
+  "$comment": "The workshop survey at /survey (unlisted), the page after it at /survey/next and the questions page at /survey/ask. Copy proposed 2026-12-07, founder to confirm (docs/decisions.md). 'session' names the workshop the answers belong to: change it for the next session and add a results key for it in the database. 'slidesUrl' is the PDF handed out after the survey.",
   "session": "mishkah-2026-12-09",
-  "series": { "ar": "بلّش مع بداية", "en": "Build With Bidaya", "line": "AI & entrepreneurship series", "partners": "Mishkah x Bidaya" },
+  "series": {
+    "ar": "بلّش مع بداية",
+    "en": "Build With Bidaya",
+    "line": "AI & entrepreneurship series",
+    "partners": "Mishkah x Bidaya"
+  },
   "title": "Before we start",
   "intro": "A few quick questions. Your answers shape tonight and go up on the big screen, without your name.",
   "stage": {
     "label": "Where are you right now?",
-    "options": ["Thinking about starting something", "Have an idea, haven't started", "Already running a business", "Already building with AI", "Just curious"]
+    "options": [
+      "Thinking about starting something",
+      "Have an idea, haven't started",
+      "Already running a business",
+      "Already building with AI",
+      "Just curious"
+    ]
+  },
+  "build": {
+    "label": "What are you looking to build?",
+    "options": [
+      "A product to sell",
+      "A service (design, finance, coaching)",
+      "An app or software",
+      "An online shop",
+      "Content or a community",
+      "Not sure yet"
+    ]
   },
   "aiUse": {
     "label": "How much is AI part of your week?",
-    "options": ["Not at all", "Tried it a few times", "Most weeks", "Every day"]
+    "options": [
+      "Not at all",
+      "Tried it a few times",
+      "Most weeks",
+      "Every day"
+    ]
   },
-  "blocker": { "label": "What's the one thing holding you back right now?", "hint": "One line is enough." },
-  "wish": { "label": "What's one thing you wish you could leave with tonight?", "hint": "One line is enough." },
+  "blocker": {
+    "label": "What's the one thing holding you back right now?",
+    "hint": "One line is enough."
+  },
+  "wish": {
+    "label": "What's one thing you wish you could leave with tonight?",
+    "hint": "One line is enough."
+  },
   "contact": {
-    "label": "Want the free pack sent to you?",
-    "hint": "Optional. Never shown on the screen.",
-    "name": "First name",
-    "contact": "Email or Instagram",
+    "label": "Your name and email",
+    "hint": "Needed to send. Never shown on the screen.",
+    "name": "Name",
+    "email": "Email",
     "consent": "Yes, Bidaya can contact me about this series."
   },
   "privacy": "Bidaya keeps these answers to plan its sessions.",
@@ -26,11 +59,39 @@
   "sending": "Sending",
   "needOne": "Answer at least one question to send.",
   "failed": "That didn't send. Check your connection and try again.",
-  "thanks": { "title": "You're in", "body": "Thank you. Look up, the room's answers are on the screen." },
+  "slidesUrl": "/workshop/start-your-business-using-ai-slides.pdf",
+  "needContact": "Add your name and a working email to send.",
+  "next": {
+    "title": "You're in",
+    "body": "Thank you. Look up, the room's answers are on the screen.",
+    "slides": "Download the slides",
+    "slidesNote": "A PDF of tonight's slides, to follow from your seat.",
+    "ask": "Ask a question",
+    "askNote": "Ask as many as you like, any time tonight."
+  },
+  "ask": {
+    "title": "Ask a question",
+    "intro": "Ask anything, any time tonight. Questions go up on the screen, without your name.",
+    "name": "Name",
+    "nameHint": "Never shown on the screen.",
+    "question": "Your question",
+    "hint": "One question at a time.",
+    "send": "Send",
+    "sending": "Sending",
+    "sent": "Sent. Ask another whenever you like.",
+    "needBoth": "Add your name and a question to send.",
+    "failed": "That didn't send. Check your connection and try again.",
+    "back": "Back to the slides"
+  },
   "results": {
     "title": "The room tonight",
     "answers": "answers",
-    "views": { "room": "The room", "blockers": "Holding us back", "wishes": "Leaving with" },
+    "views": {
+      "room": "The room",
+      "blockers": "Holding us back",
+      "wishes": "Leaving with",
+      "questions": "Questions"
+    },
     "stage": "Where we are",
     "aiUse": "AI in our week",
     "blockers": "What's holding us back",
@@ -40,6 +101,10 @@
     "show": "Show",
     "hidden": "Hidden",
     "download": "Download all answers",
-    "locked": "This page opens from its private link."
+    "locked": "This page opens from its private link.",
+    "build": "What we're building",
+    "questions": "Your questions",
+    "noQuestions": "No questions yet.",
+    "downloadQuestions": "Download questions"
   }
 }
