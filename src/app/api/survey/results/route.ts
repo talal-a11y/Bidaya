@@ -20,7 +20,7 @@ export async function GET(req: Request) {
     // [database column, heading in the file]
     const cols = questions
       ? [["created_at", "time"], ["name", "name"], ["question", "question"], ["hidden", "hidden"]]
-      : [["created_at", "time"], ["first_name", "name"], ["contact", "email"], ["stage", "stage"], ["build", "building"], ["ai_use", "ai_use"], ["blocker", "holding_back"], ["wish", "leaving_with"], ["consent", "ok_to_contact"], ["hidden", "hidden"]];
+      : [["created_at", "time"], ["first_name", "name"], ["contact", "email"], ["stage", "stage"], ["build", "building"], ["ai_use", "ai_use"], ["blocker", "holding_back"], ["wish", "leaving_with"], ["consent", "ok_to_contact"], ["on_stage", "on_stage"], ["hidden", "hidden"]];
     const csv = "\uFEFF" + [cols.map((c) => c[1]).join(","), ...rows.data.map((r) => cols.map((c) => cell(r[c[0]])).join(","))].join("\n");
     return new NextResponse(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${surveySession}${questions ? "-questions" : ""}.csv"`, "Cache-Control": "no-store" } });
   }
