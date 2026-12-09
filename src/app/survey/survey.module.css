@@ -49,8 +49,15 @@
 .note { text-align: center; font-size: 15px; margin: 10px 0 26px; }
 .note a { color: var(--w-text); font-weight: 700; display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 10px; }
 .linkBtn:focus-visible, .note a:focus-visible { outline: 3px solid var(--w-text); outline-offset: 3px; }
+/* ---- the anonymous feedback form ---- */
+.rating { display: flex; gap: 8px; }
+.rate { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-block-size: 56px; border: 2px solid var(--w-text); border-radius: 28px; font-family: "Bebas Neue", "Rubik", sans-serif; font-size: 30px; line-height: 1; padding-block-start: 3px; cursor: pointer; }
+.rate input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.rate:has(input:focus-visible) { outline: 3px solid var(--w-text); outline-offset: 3px; }
+.rateEnds { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin: 8px 4px 0; }
 /* ---- the paste-in prompts ---- */
 .promptCard { border: 2px solid var(--w-text); border-radius: 28px; padding: 22px 18px 4px; margin: 0 0 20px; }
+.promptNo { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; margin: 0 0 6px; }
 .promptName { font-family: "Bebas Neue", "Rubik", sans-serif; font-weight: 400; font-size: clamp(36px, 10vw, 46px); line-height: 0.95; text-transform: uppercase; text-align: center; margin: 0 0 8px; }
 .promptLine { text-align: center; margin: 0 0 18px; }
 .copyNote { min-block-size: 2.9em; margin: 10px 0 4px; font-weight: 700; text-align: center; }
@@ -66,7 +73,7 @@
 .screen { padding: clamp(20px, 3.2vw, 56px); display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); color: var(--w-arch); }
 .screenHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .screenSeries { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: clamp(13px, 1.2vw, 20px); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 6px; }
-.screenAr { font-family: "Alexandria", "Rubik", sans-serif; font-weight: 600; letter-spacing: 0; font-size: 1.25em; margin-inline-end: 0.6em; }
+.screenAr { font-family: "Alexandria", "Rubik", sans-serif; font-weight: 600; letter-spacing: 0; font-size: 1.25em; margin-inline-start: 0.3em; }
 .screenTitle { font-family: "Bebas Neue", "Rubik", sans-serif; font-weight: 400; font-size: clamp(54px, 7.5vw, 132px); line-height: 0.9; text-transform: uppercase; margin: 0; }
 .count { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; font-size: clamp(16px, 1.6vw, 26px); letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
 .count strong { font-family: "Bebas Neue", "Rubik", sans-serif; font-weight: 400; font-size: clamp(54px, 7.5vw, 132px); line-height: 0.9; letter-spacing: 0; margin-inline-end: 0.12em; }

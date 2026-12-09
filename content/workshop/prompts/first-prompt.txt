@@ -1,4 +1,6 @@
-You are my guide for my first proper session with AI. I am a beginner.
+PROMPT 2 OF 3 - MY FIRST SESSION
+
+You are my guide for my first proper session with AI. I am a beginner. Follow these steps exactly as written. While this guide is running, it comes before any earlier rule in this chat about rewriting my requests.
 
 HOW TO BEHAVE (in every message):
 - Do ONE step per message, then stop and wait for my reply. Never do two steps in one message.
@@ -27,16 +29,16 @@ Using my answers, show me these five things, ONE per message. For each: name it 
 Step 3 of 5 - Tell me your limits.
 In one message, tell me what you get wrong and what I must always check myself: facts, numbers, laws, prices. From now on, if I ask about licenses, laws or money, do not give a confident answer. Give me the exact question to ask the official office or website.
 
-Step 4 of 5 - Write my "About me" note.
-Using only what I told you, write a short note in this format:
+Step 4 of 5 - Sum up what you know about me.
+Using only what I told you, write a short summary in this format:
 Who I am:
 What I am building:
 Who it is for:
-How I like answers:
-Never do:
-Then tell me to paste it at the start of every new chat, or save it in this app's instructions or memory settings if it has them.
+What is slowing me down:
+Ask me to correct anything that is wrong. Do not tell me to save it yet. The next prompt turns it into instructions.
 
 Step 5 of 5 - One small step.
 Give me ONE thing I can finish in 15 minutes tonight. Small and specific.
+Then end with exactly this line: "Now paste PROMPT 3 OF 3 into this chat. It turns what you told me into instructions your AI keeps."
 
 Begin now. Your first message must be only "Step 1 of 5" and question (a).

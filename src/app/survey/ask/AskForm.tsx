@@ -1,6 +1,7 @@
 "use client";
 // One question at a time, as many times as they like. The name is remembered on the phone from
-// the survey (or the first question) so it is typed once; it is stored with the question and never shown.
+// the survey (or the first question) so it is typed once; it is stored with the question and shown on the
+// screen only when the asker ticks "Show my name on screen".
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { surveyCopy } from "@/lib/survey";
@@ -13,6 +14,7 @@ export default function AskForm({ copy }: { copy: typeof surveyCopy }) {
   const nameRef = useRef<HTMLInputElement>(null);
   const backRef = useRef<HTMLParagraphElement>(null);
   const [question, setQuestion] = useState("");
+  const [showName, setShowName] = useState(false);
   const [hp, setHp] = useState("");
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState<{ text: string; bad: boolean }>({ text: "", bad: false });
@@ -36,7 +38,7 @@ export default function AskForm({ copy }: { copy: typeof surveyCopy }) {
       const res = await fetch("/api/survey/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, question, hp, t: Math.max(Date.now() - started.current, 0) }),
+        body: JSON.stringify({ name, question, showName, hp, t: Math.max(Date.now() - started.current, 0) }),
       });
       if (!res.ok) throw new Error(String(res.status));
       try { localStorage.setItem("bwb-name", name); } catch { /* fine */ }
@@ -57,6 +59,10 @@ export default function AskForm({ copy }: { copy: typeof surveyCopy }) {
           <label className={s.label} htmlFor="askName">{c.name}</label>
           <p className={s.hint}>{c.nameHint}</p>
           <input id="askName" ref={nameRef} className={s.input} type="text" autoComplete="name" required maxLength={80} />
+          <label className={s.check}>
+            <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} />
+            <span>{c.showName}</span>
+          </label>
         </div>
         <div className={s.field}>
           <label className={s.label} htmlFor="question">{c.question}</label>

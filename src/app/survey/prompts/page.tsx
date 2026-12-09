@@ -16,8 +16,9 @@ export default function PromptsPage() {
       <section className={s.thanks}>
         <h1 className={s.title}>{c.title}</h1>
         <p className={s.intro}>{c.intro}</p>
-        {allPrompts().map((p) => (
+        {allPrompts().map((p, i, all) => (
           <article key={p.slug} className={s.promptCard}>
+            <p className={s.promptNo}>{`${i + 1} ${c.of} ${all.length}`}</p>
             <h2 className={s.promptName}>{p.title}</h2>
             <p className={s.promptLine}>{p.line}</p>
             <CopyPrompt text={p.text} labels={c} />

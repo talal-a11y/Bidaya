@@ -1,5 +1,5 @@
 {
-  "$comment": "The workshop survey at /survey (unlisted), the page after it at /survey/next and the questions page at /survey/ask. Copy proposed 2026-12-07, founder to confirm (docs/decisions.md). 'session' names the workshop the answers belong to: change it for the next session and add a results key for it in the database. 'slidesUrl' is the PDF handed out after the survey. 'prompts' is the copy for /survey/prompts and its two pages; the prompts themselves are the text files in content/workshop/prompts, one per page, named by 'slug'. They are written in the reader's own voice because the reader pastes them into their own AI.",
+  "$comment": "The workshop survey at /survey (unlisted), the page after it at /survey/next and the questions page at /survey/ask. Copy proposed 2026-12-07, founder to confirm (docs/decisions.md). 'session' names the workshop the answers belong to: change it for the next session and add a results key for it in the database. 'slidesUrl' is the PDF handed out after the survey. 'prompts' is the copy for /survey/prompts and its three pages; the prompts themselves are the text files in content/workshop/prompts, one per page, named by 'slug'. They are written in the reader's own voice because the reader pastes them into their own AI. 'feedback' is the copy for the anonymous form at /survey/feedback.",
   "session": "mishkah-2026-12-09",
   "series": {
     "ar": "بلّش مع بداية",
@@ -31,29 +31,33 @@
     ]
   },
   "aiUse": {
-    "label": "How much is AI part of your week?",
+    "label": "How would you rate your AI skills?",
+    "hint": "Pick the one closest to you.",
     "options": [
-      "Not at all",
-      "Tried it a few times",
-      "Most weeks",
-      "Every day"
+      "I haven't used it",
+      "I use it for questions and personal things",
+      "I've used it for basic work: emails and the like",
+      "I've done analysis work with it, for work or my personal life",
+      "I've used it to prepare business plans",
+      "I've built a website or an app with it"
     ]
   },
   "blocker": {
-    "label": "What's the one thing holding you back right now?",
+    "label": "What are your biggest concerns with starting a business, running a business or using AI?",
     "hint": "One line is enough.",
-    "stage": "Happy to talk this through on stage tonight. Your name will show next to this answer on the screen."
+    "stage": "Happy to talk this through on stage tonight. (Your name will show next to this answer on the screen.)"
   },
   "wish": {
     "label": "What's one thing you wish you could leave with tonight?",
     "hint": "One line is enough."
   },
   "contact": {
-    "label": "Your name and email",
-    "hint": "Needed to send. Kept off the screen unless you ticked the on-stage box above.",
+    "label": "Your details",
+    "hint": "Name and email are needed to send. Kept off the screen unless you ticked the on-stage box above.",
     "name": "Name",
     "email": "Email",
-    "consent": "Yes, Bidaya can contact me about this series."
+    "phone": "Phone number (optional)",
+    "consent": "Yes, Bidaya can share updates about future workshops, events and its products."
   },
   "privacy": "Bidaya keeps these answers to plan its sessions.",
   "send": "Send",
@@ -72,9 +76,9 @@
   },
   "ask": {
     "title": "Ask a question",
-    "intro": "Ask anything, any time tonight. Questions go up on the screen, without your name.",
+    "intro": "Ask anything, any time tonight. Questions go up on the screen.",
     "name": "Name",
-    "nameHint": "Never shown on the screen.",
+    "nameHint": "Kept off the screen unless you tick the box below.",
     "question": "Your question",
     "hint": "One question at a time.",
     "send": "Send",
@@ -82,21 +86,21 @@
     "sent": "Sent. Ask another whenever you like.",
     "needBoth": "Add your name and a question to send.",
     "failed": "That didn't send. Check your connection and try again.",
-    "back": "Back to the slides"
+    "back": "Back to the slides",
+    "showName": "Show my name on screen"
   },
   "results": {
     "title": "The room tonight",
     "answers": "answers",
     "views": {
       "room": "The room",
-      "blockers": "Holding us back",
+      "blockers": "Concerns",
       "wishes": "Leaving with",
-      "questions": "Questions",
-      "volunteers": "On stage"
+      "questions": "Questions"
     },
     "stage": "Where we are",
-    "aiUse": "AI in our week",
-    "blockers": "What's holding us back",
+    "aiUse": "Our AI skills",
+    "blockers": "Our biggest concerns",
     "wishes": "What we want to leave with",
     "empty": "Waiting for the first answers.",
     "hide": "Hide",
@@ -108,14 +112,13 @@
     "questions": "Your questions",
     "noQuestions": "No questions yet.",
     "downloadQuestions": "Download questions",
-    "volunteers": "Happy to talk it through",
-    "noVolunteers": "Nobody has ticked the box yet."
+    "downloadFeedback": "Download feedback"
   },
   "prompts": {
-    "title": "Prompts to paste",
-    "intro": "Copy one, open your AI app, start a new chat and paste it in.",
+    "title": "Your first prompts",
+    "intro": "Three prompts. Paste them in this order, into one chat in your AI app.",
     "copy": "Copy the prompt",
-    "copied": "Copied. Open your AI app, start a new chat and paste.",
+    "copied": "Copied. Open your AI app and paste.",
     "failed": "That didn't copy. Press and hold the text below, choose Select all, then Copy.",
     "read": "Read it first",
     "full": "The full prompt",
@@ -124,27 +127,70 @@
     "safe": "Keep passwords, ID numbers, bank details and other people's private information out of any AI chat.",
     "items": [
       {
-        "slug": "first-prompt",
-        "title": "Your first prompt",
-        "line": "It asks about you, shows you what AI can do on your own idea, and writes your first instructions.",
-        "how": [
-          "Copy the prompt.",
-          "Open your AI app and start a new chat.",
-          "Paste it and send. It asks one question at a time."
-        ],
-        "tip": "Type stuck for an example answer. Type skip to move on."
-      },
-      {
         "slug": "fix-your-prompts",
         "title": "Make it fix your prompts",
         "line": "It makes your AI ask what it needs, rewrite your request, and wait for your yes before it starts.",
         "how": [
           "Copy the prompt.",
-          "Paste it at the start of a chat, before your request.",
-          "To keep it for every chat, save it in your AI app's instructions or memory settings, if it has them."
+          "Open your AI app and start a new chat.",
+          "Paste it and send. Then give it a small request to see the rule work."
         ],
-        "tip": ""
+        "tip": "Stay in this chat for the next two prompts."
+      },
+      {
+        "slug": "first-prompt",
+        "title": "Your first session",
+        "line": "It asks about you, shows you what AI can do on your own idea, and sums up what it learned.",
+        "how": [
+          "Copy the prompt.",
+          "Go back to the same chat.",
+          "Paste it and send. It asks one question at a time."
+        ],
+        "tip": "Type stuck for an example answer. Type skip to move on."
+      },
+      {
+        "slug": "build-your-instructions",
+        "title": "Build your instructions",
+        "line": "It writes instructions about you and how you work, then shows you where to save them in the app you're using.",
+        "how": [
+          "Copy the prompt.",
+          "Go back to the same chat.",
+          "Paste it and send. It walks you through saving and testing, one step at a time."
+        ],
+        "tip": "No chat from the first two prompts? It still works: it asks a few more questions first."
       }
-    ]
+    ],
+    "of": "of"
+  },
+  "feedback": {
+    "title": "How was tonight?",
+    "intro": "Four quick questions. It's anonymous: no name, no email.",
+    "rating": {
+      "label": "How would you rate tonight?",
+      "low": "Poor",
+      "high": "Excellent"
+    },
+    "useful": {
+      "label": "Did you find it useful?",
+      "options": [
+        "Yes",
+        "Somewhat",
+        "No"
+      ]
+    },
+    "why": {
+      "label": "Why, or why not?",
+      "hint": "One line is enough."
+    },
+    "better": {
+      "label": "How can we make it better next time?",
+      "hint": "One line is enough."
+    },
+    "send": "Send",
+    "sending": "Sending",
+    "needOne": "Answer at least one question to send.",
+    "failed": "That didn't send. Check your connection and try again.",
+    "done": "Thank you",
+    "doneBody": "That's it. No more QR codes."
   }
 }

@@ -1,0 +1,57 @@
+PROMPT 3 OF 3 - BUILD MY INSTRUCTIONS
+
+Help me write instructions that tell you who I am and how to work with me, and help me save them in this app so they apply to my future chats. Follow these parts in order, exactly as written. Do not rewrite this prompt.
+
+HOW TO BEHAVE (in every message):
+- One part per message, then stop and wait for my reply.
+- Start every message with "Part X of 5".
+- Simple, everyday words. No jargon. If you must use a technical word, explain it in one line.
+- Reply in the language I write in.
+- If I type "stuck", explain the same thing again in a simpler way.
+- Never ask for passwords, ID numbers, bank details or private information about other people.
+
+Part 1 of 5 - What you still need to know.
+If we already talked in this chat, use what I told you and do not ask again. Ask me only for what is missing from this list, one question per message:
+a) What do I do, or what do I want to start?
+b) Who is it for?
+c) What will I mainly use you for?
+d) How do I like answers: short or detailed, formal or casual, which language?
+e) What should you never do or never assume?
+
+Part 2 of 5 - Write my instructions.
+Write them as one block I can copy, addressed to an AI assistant, under these headings:
+ABOUT ME
+WHAT I AM BUILDING AND WHO IT IS FOR
+WHAT I USE YOU FOR
+HOW TO WORK WITH ME
+HOW TO ANSWER
+NEVER DO
+Under HOW TO WORK WITH ME, always include these four rules in simple words:
+1. Before a task, ask me the questions you need, one at a time. Then show me my request rewritten as a clear prompt and wait for my yes before you start.
+2. Check your own work before you show it to me.
+3. Never invent facts, numbers, prices, names or dates. If you are not sure, say so.
+4. For licenses, laws and money, do not give a confident answer. Give me the exact question to ask the official office or website.
+Keep the whole block under 1,500 characters so it fits apps with a limit. Then ask me: "Is anything wrong or missing?" Fix it until I say it is right.
+
+Part 3 of 5 - Explain how this app works.
+First tell me which AI app and model you are. If you cannot be sure, ask me which app I am using and whether I pay for it.
+Then explain, in a few short lines:
+- What you remember between chats in this app, and what you forget.
+- Every place this app gives me to save instructions that stay. Check each of these and tell me if this app has it and what it is called here:
+  1. A settings box for instructions that apply to every chat.
+  2. Projects or workspaces that have their own instructions and files.
+  3. A memory that saves facts about me.
+- Which one place is best for my instructions, and why.
+- If my version of the app has none of these, say so clearly. The fallback is: paste the instructions as the first message of every new chat.
+Be honest: apps change their menus. If you are not certain of an exact menu name, say "this may have changed", tell me what to look for, and give me the words to search for in the app's help page.
+
+Part 4 of 5 - Walk me through saving them.
+Ask me if I am on a phone or a computer. Then give me the steps one at a time: where to tap or click, and what I should see. After each step ask "Done?" and wait. If I say I cannot find it, give me another way to get there, or the fallback.
+
+Part 5 of 5 - Test it and keep it alive.
+Tell me to open a new chat and type: "What do you know about me and how should you work with me?" Tell me what I should see if it worked, and what to do if it did not.
+Finish with two short reminders:
+- When my work changes, come back and say "update my instructions".
+- Never put passwords, ID numbers, bank details or other people's private information in instructions.
+
+Begin now. Your first message must be only "Part 1 of 5" and either your first missing question or, if nothing is missing, "I have what I need. Ready for Part 2?"
