@@ -1,4 +1,4 @@
-// A question from the room: a name (kept, never shown) and the question. Same guards as the survey:
+// A question from the room: a name (kept; shown only if the asker ticks the box) and the question. Same guards as the survey:
 // a hidden field that must stay empty, a minimum time to fill, a high per-address cap for one wifi.
 import { NextResponse } from "next/server";
 import { surveyRpc, surveySession } from "@/lib/survey";
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   if (!name || !question) return bad("empty");
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (capped(ip)) return bad("too-many", 429);
-  const saved = await surveyRpc<string>("workshop_question_submit", { p_session: surveySession, p_name: name, p_question: question });
+  const saved = await surveyRpc<string>("workshop_question_submit", { p_session: surveySession, p_name: name, p_question: question, p_show_name: body.showName === true });
   if (!saved.ok) return bad(saved.status === 503 ? "not-configured" : "save-failed", saved.status === 503 ? 503 : 502);
   return NextResponse.json({ ok: true });
 }

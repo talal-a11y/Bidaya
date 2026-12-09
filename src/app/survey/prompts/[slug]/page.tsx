@@ -31,6 +31,7 @@ export default async function PromptPage({ params }: { params: Promise<{ slug: s
   return (
     <Shell copy={surveyCopy}>
       <section className={s.thanks}>
+        <p className={s.promptNo}>{`${at + 1} ${c.of} ${prompts.length}`}</p>
         <h1 className={s.title}>{p.title}</h1>
         <p className={s.intro}>{p.line}</p>
         <ol className={s.how}>

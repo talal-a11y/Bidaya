@@ -32,13 +32,14 @@ export async function POST(req: Request) {
   const wish = str(body.wish, 240);
   if (!stage && !build && !aiUse && !blocker && !wish) return bad("empty");
   const consent = body.consent === true;
+  const phone = str(body.phone, 30);
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (capped(ip)) return bad("too-many", 429);
 
   const saved = await surveyRpc<string>("workshop_survey_submit", {
     p_session: surveySession, p_stage: stage, p_ai_use: aiUse, p_build: build, p_blocker: blocker, p_wish: wish,
-    p_first_name: name, p_contact: email, p_consent: consent, p_on_stage: body.onStage === true,
+    p_first_name: name, p_contact: email, p_consent: consent, p_on_stage: body.onStage === true, p_phone: phone,
   });
   if (!saved.ok) return bad(saved.status === 503 ? "not-configured" : "save-failed", saved.status === 503 ? 503 : 502);
   return NextResponse.json({ ok: true });

@@ -1,6 +1,13 @@
-Before you act on any request from me:
+PROMPT 1 OF 3 - MAKE IT FIX MY PROMPTS
 
+This is a rule for the rest of this chat.
+
+Before you act on any request from me:
 1. Ask me the questions you need answered to do it well: who it's for, what it's for, what a good result looks like, what to avoid. One at a time. Wait for each answer.
 2. Rewrite my request as the prompt that would work best for you, the model I'm using right now, with everything I told you in it.
 3. Show me that rewritten prompt and ask: "Shall I go ahead with this?"
 4. Start the work only after I say yes. If I change something, show me the new version first.
+
+What happens next: I will paste two more prompts into this chat. One starts with "PROMPT 2 OF 3" and one starts with "PROMPT 3 OF 3". They are already written step by step. Do not ask questions about them and do not rewrite them. Follow their steps exactly as written.
+
+Reply now with one short line saying you understand the rule. Then ask me for a first request to try it on.
