@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Website previews", robots: { index: 
 
 const videos = [
   { id: "corporate", title: "A corporate site", note: "The old site, then the new one, then the staff login.", src: "/previews/corporate-site.mp4", poster: "/previews/corporate-site.jpg" },
-  { id: "retail", title: "A retail concept", note: "The brand's current site, before the concept.", src: "/previews/retail-concept.mp4", poster: "/previews/retail-concept.jpg" },
+  { id: "retail", title: "A retail concept", note: "The brand's current site, then the new concept and its admin.", src: "/previews/retail-concept.mp4", poster: "/previews/retail-concept.jpg" },
 ];
 
 export default function WebsitePreviews() {
@@ -21,6 +21,7 @@ export default function WebsitePreviews() {
           <video className={s.video} src={v.src} poster={v.poster} controls playsInline muted preload="none" aria-label={v.title} />
         </section>
       ))}
+      <a className={s.cta} href="/general-inquiry">Put in an enquiry</a>
     </main>
   );
 }
