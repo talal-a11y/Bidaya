@@ -691,6 +691,8 @@
     "failed": "It did not send. Try again, or write to contact@bidaya.consulting.",
     "subject": "{title}: {name}",
     "confirmSubject": "Your message to Bidaya",
-    "confirmBody": "Thank you. This is what you sent Bidaya:\n\n{sentence}\n\nBidaya will reply from this address."
+    "confirmBody": "Thank you. This is what you sent Bidaya:\n\n{sentence}\n\nBidaya will reply from this address.",
+    "$confirm": "proposed — Claude Code, 2026-12-16: the designed confirmation email. The same words as confirmBody, split for the layout; the row labels and the footer line are new.",
+    "confirm": { "heading": "Thank you.", "intro": "This is what you sent Bidaya.", "outro": "Bidaya will reply from this address.", "foot": "Bidaya LLC · www.bidaya.consulting", "name": "Name", "email": "Email" }
   }
 }
