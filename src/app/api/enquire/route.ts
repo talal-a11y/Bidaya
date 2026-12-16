@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import forms from "../../../../content/forms.json";
+import { confirmHtml } from "@/lib/mail";
 
 type Answer = { label: string; value: string };
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -47,6 +48,12 @@ export async function POST(req: Request) {
   const resend = new Resend(key);
   const sent = await resend.emails.send({ from, to, replyTo: email, subject: forms.mail.subject.replace("{title}", title).replace("{name}", name), text });
   if (sent.error) return bad("send-failed", 502);
-  await resend.emails.send({ from, to: email, subject: forms.mail.confirmSubject, text: forms.mail.confirmBody.replace("{sentence}", sentence) }).catch(() => null);
+  // the sender's copy: the website enquiry reads as rows, every other form as its own sentence
+  const c = forms.mail.confirm;
+  const rows = [{ label: c.name, value: name }, { label: c.email, value: email }, ...answers];
+  const website = form === "website";
+  const html = confirmHtml({ site: "https://www.bidaya.consulting", words: c, sentence: website ? undefined : sentence, rows });
+  const sent2 = website ? rows.map((r) => `${r.label}: ${r.value}`).join("\n") : sentence;
+  await resend.emails.send({ from, to: email, subject: forms.mail.confirmSubject, html, text: forms.mail.confirmBody.replace("{sentence}", sent2) }).catch(() => null);
   return NextResponse.json({ ok: true });
 }
