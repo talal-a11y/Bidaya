@@ -1,0 +1,40 @@
+{
+  "$comment": "proposed — Claude Code, 2026-12-16: every word on /previews/websites/enquire, the founder's to confirm. The form posts to /api/enquire and reaches info@ like the other forms.",
+  "title": "Website enquiry",
+  "heading": "Tell us about your site",
+  "lead": "A few lines about your business and what the site should do. It comes straight to us and we reply by email.",
+  "back": "Back to the previews",
+  "foot": "Bidaya LLC · hello@bidaya.consulting · www.bidaya.consulting",
+  "name": "Your name",
+  "business": "Business name",
+  "email": "Email",
+  "phone": "Phone or WhatsApp",
+  "after": "What you are after",
+  "options": [
+    {
+      "label": "The site",
+      "phrase": "a new site"
+    },
+    {
+      "label": "The site with a staff login",
+      "phrase": "a new site with a staff login"
+    },
+    {
+      "label": "Not sure yet",
+      "phrase": "a new site, with the option still open"
+    }
+  ],
+  "what": "What the site should do",
+  "whatHint": "A few lines is enough.",
+  "send": "Send enquiry",
+  "errors": {
+    "name": "Add your name.",
+    "business": "Add the business name.",
+    "email": "Add an email address we can reply to.",
+    "phone": "Check the number, or leave it empty.",
+    "what": "Add a line on what the site should do."
+  },
+  "sentTitle": "Sent",
+  "again": "Send another",
+  "optional": "optional"
+}
