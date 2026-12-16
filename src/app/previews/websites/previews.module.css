@@ -1,0 +1,6 @@
+.wrap { max-width: 1100px; margin-inline: auto; padding-block: 48px 80px; padding-inline: 20px; }
+.h1 { font-size: clamp(28px, 4vw, 44px); font-weight: var(--w-display, 700); margin: 0 0 32px; color: var(--ink); }
+.item { margin-block-end: 56px; scroll-margin-top: 24px; }
+.h2 { font-size: 20px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+.note { margin: 0 0 16px; color: var(--muted); }
+.video { display: block; inline-size: 100%; block-size: auto; background: var(--paper); border: 1px solid var(--soft); border-radius: 12px; }
