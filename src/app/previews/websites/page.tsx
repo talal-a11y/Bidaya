@@ -1,6 +1,7 @@
 // Website previews: unlisted, reached from a proposal's link or QR only. Not in the nav, the sitemap or search.
 // No client names on the page (CLAUDE.md §4); the proposal that links here names them.
 import type { Metadata } from "next";
+import Link from "next/link";
 import s from "./previews.module.css";
 
 export const metadata: Metadata = { title: "Website previews", robots: { index: false, follow: false } };
@@ -21,7 +22,7 @@ export default function WebsitePreviews() {
           <video className={s.video} src={v.src} poster={v.poster} controls playsInline muted preload="none" aria-label={v.title} />
         </section>
       ))}
-      <a className={s.cta} href="/general-inquiry">Put in an enquiry</a>
+      <Link className={s.cta} href="/general-inquiry">Put in an enquiry</Link>
     </main>
   );
 }
